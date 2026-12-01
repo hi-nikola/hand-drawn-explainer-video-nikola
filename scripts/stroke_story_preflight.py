@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -29,7 +30,7 @@ def main() -> int:
     args = parser.parse_args()
 
     backend = args.backend.resolve()
-    python = (args.backend_python or default_backend_python(backend)).resolve()
+    python = Path(os.path.abspath(args.backend_python or default_backend_python(backend)))
     checks: list[dict[str, object]] = []
 
     def record(name: str, passed: bool, detail: str) -> None:
